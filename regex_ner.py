@@ -110,21 +110,23 @@ MP_PATTERN = re.compile(
     re.IGNORECASE
 )
 
+SERIES_PATTERN = r'(?:C|L|S|CI|CA|CE|LI)'
+
 # DZIENNIK URZĘDOWY UE
 DUE_PATTERN = re.compile(
-    r'\bDz\.\s*Urz\.\s*UE\s+'
-    r'[LC]\s+\d+'
-    r'\s+z\s+\d{2}\.\d{2}\.\d{4}'
-    r',\s*str\.\s*\d+',
+    rf'\bDz\.\s*Urz\.\s*UE\s+'
+    rf'{SERIES_PATTERN}\s+\d+'
+    rf'\s+z\s+\d{2}\.\d{2}\.\d{4}'
+    rf',\s*str\.\s*\d+',
     re.IGNORECASE
 )
 
 # DZIENNIK URZĘDOWY WE
 DWE_PATTERN = re.compile(
-    r'\bDz\.\s*Urz\.\s*WE\s+'
-    r'[LC]\s+\d+'
-    r'\s+z\s+\d{2}\.\d{2}\.\d{4}'
-    r',\s*str\.\s*\d+',
+    rf'\bDz\.\s*Urz\.\s*WE\s+'
+    rf'{SERIES_PATTERN}\s+\d+'
+    rf'\s+z\s+\d{2}\.\d{2}\.\d{4}'
+    rf',\s*str\.\s*\d+',
     re.IGNORECASE
 )
 
@@ -154,21 +156,21 @@ DUC_PATTERN = re.compile(
 )
 
 WOJEWODZTWO_PATTERN = (
-    r'Dolno\.?|Dolnośląskiego|'
-    r'Kujaw\.?|Kujawsko-Pomorskiego|'
+    r'Dol\.?|Dolnośląskiego|'
+    r'Kuj\.?|Kujawsko-Pomorskiego|'
     r'Lubel\.?|Lubelskiego|'
-    r'Lubus\.?|Lubelskiego|'
-    r'Łódzk\.?|Łódzkiego|'
-    r'Małop\.?|Małopolskiego|'
-    r'Mazow\.?|Mazowieckiego|'
-    r'Opols\.?|Opolskiego|'
-    r'Podka\.?|Podkarpackiego|'
+    r'Lubus\.?|Lubuskiego|'
+    r'Łódz\.?|Łódzkiego|'
+    r'Mał\.?|Małopolskiego|'
+    r'Maz\.?|Mazowieckiego|'
+    r'Opol\.?|Opolskiego|'
+    r'Podk\.?|Podkarpackiego|'
     r'Podl\.?|Podlaskiego|'
     r'Pom\.?|Pomorskiego|'
     r'Śląsk\.?|Śląskiego|'
     r'Święt\.?|Świętokrzyskiego|'
-    r'Warmi\.?|Warmińsko-Mazurskiego|'
-    r'Wielk\.?|Wielkopolskiego|'
+    r'War\.?|Warmińsko-Mazurskiego|'
+    r'Wiel\.?|Wielkopolskiego|'
     r'Zach\.?|Zachodniopomorskiego|'
 )
 

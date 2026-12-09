@@ -10,10 +10,9 @@ API_URL = "https://api.sejm.gov.pl/eli/acts/search"
 OUTPUT_DIR = Path("data/raw")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# OUTPUT_DIR_PDF = OUTPUT_DIR / "PDF"
-# OUTPUT_DIR_PDF.mkdir(parents=True, exist_ok=True)
+part_number = 1
 
-OUTPUT_DIR_HTML = OUTPUT_DIR / "HTML/part_10"
+OUTPUT_DIR_HTML = OUTPUT_DIR / f"HTML/part_{part_number}"
 OUTPUT_DIR_HTML.mkdir(parents=True, exist_ok=True)
 
 metadata_file = OUTPUT_DIR / "metadata.csv"
@@ -170,11 +169,12 @@ def get_random_acts(year, type, number_of_documents=5):
 
         time.sleep(0.5)
          
-for type, number_of_documents in zip(types, number_of_documents_per_type):
-    get_random_acts(
-        year=YEAR,
-        type=type,
-        number_of_documents=number_of_documents
-    )
+if __name__ == "__main__":
+    for type, number_of_documents in zip(types, number_of_documents_per_type):
+        get_random_acts(
+            year=YEAR,
+            type=type,
+            number_of_documents=number_of_documents
+        )
 
 

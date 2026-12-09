@@ -158,10 +158,16 @@ def process_directory(input_dir, output_dir):
 
 
 if __name__ == "__main__":
-    INPUT_DIR = "data/raw/HTML/part_10"
-    OUTPUT_DIR = "data/processed/txt/part_10"
+    part_number = 1
+    for i in range(1, 11):
+        INPUT_DIR = f"data/raw/HTML/part_{i}"
+        OUTPUT_DIR = f"data/processed/txt/part_{i}"
 
-    process_directory(
-        INPUT_DIR,
-        OUTPUT_DIR
-    )
+        print(
+            f"\nPrzetwarzanie katalogu: {INPUT_DIR} -> {OUTPUT_DIR}"
+        )
+
+        process_directory(
+            INPUT_DIR,
+            OUTPUT_DIR
+        )
